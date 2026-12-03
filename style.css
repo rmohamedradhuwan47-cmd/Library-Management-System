@@ -1,0 +1,165 @@
+/* ---------- Colors and fonts (no internet needed) ---------- */
+:root {
+  --bg: #eef2f5;
+  --panel: #ffffff;
+  --ink: #1b2a3a;
+  --muted: #5d6b7a;
+  --line: #d6dde4;
+  --accent: #1f7a6d;
+  --accent-dark: #165c52;
+  --warn: #b3402f;
+  --warn-bg: #fbeae7;
+  --amber: #c98a1b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0;
+}
+
+/* ---------- Header ---------- */
+.top {
+  background: var(--ink);
+  color: #fff;
+  padding: 28px 20px;
+  text-align: center;
+}
+.top h1 { font-size: 2rem; letter-spacing: 0.5px; }
+.top p { margin: 6px 0 0; color: #b9c6d3; }
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+.stat span { font-size: 1.9rem; font-weight: 700; }
+.stat p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.stat.warn { border-left-color: var(--warn); }
+.stat.warn span { color: var(--warn); }
+
+/* ---------- Panels ---------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.panel h2 { font-size: 1.3rem; margin-bottom: 14px; }
+
+/* ---------- Forms ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+input, select {
+  font: inherit;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+input:focus, select:focus, .btn:focus-visible {
+  outline: 3px solid rgba(31, 122, 109, 0.35);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.actions { display: flex; gap: 10px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn.ghost:hover { background: var(--bg); }
+.btn.small { padding: 5px 10px; font-size: 0.85rem; }
+.btn.edit { background: #e4f1ef; color: var(--accent-dark); }
+.btn.delete { background: var(--warn-bg); color: var(--warn); }
+.btn.return { background: var(--accent); color: #fff; }
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.toolbar input { flex: 1; min-width: 200px; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+th { color: var(--muted); font-weight: 600; background: #f6f8fa; }
+td .btn + .btn { margin-left: 6px; }
+
+/* Overdue row (JS adds class "overdue" to the <tr>) */
+tr.overdue td { background: var(--warn-bg); }
+tr.overdue .status { color: var(--warn); font-weight: 700; }
+.status { font-weight: 600; color: var(--amber); }
+
+/* Shown when a list is empty (JS toggles the "hidden" attribute) */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 18px 0 4px;
+  margin: 0;
+}
+.empty[hidden] { display: none; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .top h1 { font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

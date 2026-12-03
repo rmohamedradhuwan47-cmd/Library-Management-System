@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <h1>Library Management</h1>
+    <p>Add books, lend them out, and track what is due back.</p>
+  </header>
+
+  <main>
+
+    <!-- Stats -->
+    <section class="stats" aria-label="Library numbers">
+      <div class="stat"><span id="statTotal">0</span><p>Total copies</p></div>
+      <div class="stat"><span id="statAvailable">0</span><p>On the shelf</p></div>
+      <div class="stat"><span id="statIssued">0</span><p>Issued</p></div>
+      <div class="stat warn"><span id="statOverdue">0</span><p>Overdue</p></div>
+    </section>
+
+    <!-- Add / edit book -->
+    <section class="panel">
+      <h2 id="error">Add a book</h2>
+      <p ></p>
+      <form id="bookForm" class="form-grid">
+        <input type="hidden" id="bookId">
+
+        <label>Title
+          <input type="text" id="title" placeholder="e.g. The Alchemist" required>
+        </label>
+        <label>Author
+          <input type="text" id="author" placeholder="e.g. Paulo Coelho" required>
+        </label>
+        <label>Category
+          <input type="text" id="category" placeholder="e.g. Fiction">
+        </label>
+        <label>Copies
+          <input type="number" id="copies" min="1" value="1" required>
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="saveBtn" class="btn primary">Add book</button>
+          <button type="button" id="cancelEdit" class="btn ghost" >Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Books list -->
+    <section class="panel">
+      <h2>Books</h2>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search by title or author">
+        <select id="filterStatus" aria-label="Filter books">
+          <option value="all">All books</option>
+          <option value="available">Available</option>
+          <option value="issued">Has issued copies</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>Available</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookTableBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyBooks" class="empty">No books yet. Add your first book above.</p>
+    </section>
+
+    <!-- Issue a book -->
+    <section class="panel">
+      <h2>Issue a book</h2>
+      <form id="issueForm" class="form-grid">
+        <label>Book
+          <select id="issueBook" required></select>
+        </label>
+        <label>Member name
+          <input type="text" id="memberName" placeholder="e.g. Asha" required>
+        </label>
+        <label>Due date
+          <input type="date" id="dueDate" required>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Issue book</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Issued list -->
+    <section class="panel">
+      <h2>Issued books</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Member</th>
+              <th>Issued on</th>
+              <th>Due on</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="issueTableBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyIssues" class="empty">No books are issued right now.</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
